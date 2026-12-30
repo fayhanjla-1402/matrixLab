@@ -1,3 +1,9 @@
+function getCellSize(size) {
+  if (size >= 8) return { w: 28, h: 26 };
+  if (size >= 6) return { w: 34, h: 32 };
+  return { w: 45, h: 39 };
+}
+
 export function createMatrixInputs(container, size, prefix, initial = null) {
   const matrix = initial || Array.from({ length: size }, (_, r) =>
     Array.from({ length: size }, (_, c) => r === c ? 1 : 0)
