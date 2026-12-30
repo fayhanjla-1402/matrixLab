@@ -49,6 +49,7 @@ export function initOperations() {
         }
       }
       const title = { add: "Penjumlahan matriks", subtract: "Pengurangan matriks", multiply: "Perkalian matriks" }[operation];
+      
       renderResult(result, title, C, steps);
     } catch (error) {
       showError(result, error.message);
