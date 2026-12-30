@@ -30,21 +30,31 @@ export function readMatrix(container, size) {
   );
 }
 
-export function formatNumber(value) {
-  const clean = Math.abs(value) < 1e-10 ? 0 : value;
-  return Number(clean.toFixed(6)).toString();
+export function formatNumber(value, decimals = 4) {
+  if (!Number.isFinite(value)) return String(value);
+
+  const factor = 10 ** decimals;
+  const rounded = Math.round((value + Number.EPSILON) * factor) / factor;
+
+  const normalized = Object.is(rounded, -0) ? 0 : rounded;
+  return String(normalized);
 }
 
 export function renderMatrix(matrix) {
+  const cols = matrix[0].length;
+  const { w, h } = getCellSize(cols);
   const wrapper = document.createElement("div");
   wrapper.className = "matrix-editor";
-  wrapper.style.gridTemplateColumns = `repeat(${matrix[0].length}, 45px)`;
-  matrix.flat().forEach(value => {
+  wrapper.style.gridTemplateColumns = `repeat(${cols}, minmax(${w}px, max-content))`;
+
+  matrix.flat().forEach((value) => {
     const cell = document.createElement("span");
-    cell.textContent = formatNumber(value);
-    cell.style.cssText = "display:grid;place-items:center;width:45px;height:39px;font-weight:700;color:#315bc6;font-size:12px";
+    cell.textContent = formatNumber(value, 4);
+    cell.title = String(value); // nilai asli tetap bisa diintip saat hover
+    cell.style.cssText = `display:grid;place-items:center;min-width:${w}px;width:max-content;height:${h}px;padding:0 8px;white-space:nowrap;font-weight:700;color:#315bc6;font-size:12px`;
     wrapper.appendChild(cell);
   });
+
   return wrapper;
 }
 
